@@ -1,6 +1,6 @@
 # Async LLMs
 
-Async LLMs is a performant framework for serving large language models based tasks asynchronously, an idea to introduce scalability via delegation in AI applications.
+Async LLMs is a performant framework for serving large language models based tasks asynchronously (in memory), an idea to introduce scalability via delegation in AI applications.
 
 ## Tech Stack
 
