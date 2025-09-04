@@ -3,6 +3,9 @@ import functools
 import os
 
 from concurrent.futures import ThreadPoolExecutor
+from time import time
+from openai import OpenAI
+from openai.types.responses import response
 from redis import Redis
 
 
@@ -30,5 +33,46 @@ async def background_worker():
         task_queue.task_done()
 
 
-async def process_task():
-    ...
+async def process_task(task_id: str, prompt: str):
+    try:
+        client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+        redis.hset(
+            f"task:{task_id}",
+            mapping={
+                "status": "processing",
+                "progress": "0",
+            }
+        )
+
+        time.sleep(20)
+        redis.hset(
+            f"task:{task_id}",
+            mapping={
+                "progress": "25",
+            }
+        )
+
+        response = client.completions.create(
+            model="gpt-4o-mini",
+            prompt=prompt,
+            max_tokens=150,
+            temperature=0.7,
+        )
+
+        time.sleep(30)
+        redis.hset(
+            f"task:{task_id}",
+            mapping={
+                "progress": "75",
+            }
+        )
+
+        redis.hset(
+            f"task:{task_id}",
+            mapping={
+                "status": "completed",
+                "progress": "75",
+                "result": response.choices[0].text,
+            },
+        )
