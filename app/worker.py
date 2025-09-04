@@ -1,13 +1,15 @@
 import asyncio
 import functools
+import logging
 import os
 
 from concurrent.futures import ThreadPoolExecutor
 from time import time
 from openai import OpenAI
-from openai.types.responses import response
 from redis import Redis
 
+
+logger = logging.getLogger(__name__)
 
 redis = Redis(
     host=os.getenv("REDIS_HOSTNAME"),
@@ -76,3 +78,5 @@ async def process_task(task_id: str, prompt: str):
                 "result": response.choices[0].text,
             },
         )
+    except Exception as error:
+        logger.error(f"Error processing task: {error}")
