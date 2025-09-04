@@ -1,6 +1,8 @@
-def main():
-    print("Hello from async-llms!")
+from fastapi import FastAPI
+
+app = FastAPI()
 
 
-if __name__ == "__main__":
-    main()
+@app.get("/health")
+def check_health():
+    return {"status": "healthy"}
