@@ -31,7 +31,7 @@ async def create_tasks(prompts_list: PromptList):
             )
             await task_queue.put((task_id, prompt))
             task_ids.append(task_id)
-        return {"task_ids": task_ids}
+        return {"task_ids": task_ids, "status": "queued"}
     except Exception as error:
         logger.error(f"Error while creating tasks: {error}")
         raise HTTPException(status_code=500, detail="Failed to create tasks.")
